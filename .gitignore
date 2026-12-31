@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Local archives (old builds and backups)
+Archive/
+
+# Personal notes & media (kept local)
+YùNotes/Notes/
