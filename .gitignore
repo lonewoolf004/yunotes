@@ -4,5 +4,6 @@
 # Local archives (old builds and backups)
 Archive/
 
-# Personal notes & media (kept local)
+# Personal notes, media & local project context (kept local)
 YùNotes/Notes/
+personal-notes/

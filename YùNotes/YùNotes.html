@@ -430,12 +430,13 @@ $('#bChoose').onclick=async()=>{
 })();
 
 /* ---------- scan + live sync ---------- */
+const IGNORED_DIRS=new Set(['conversion - html']);
 async function scan(){
   const folders=[],items=[],map=new Map([['',root]]),trash=[];let pins=[];
   async function walk(dir,path){
     for await(const [n,h] of dir.entries()){
       if(n.startsWith('.')||n.startsWith('~'))continue;
-      if(h.kind==='directory'){if(n.startsWith('_'))continue;const p=join(path,n);folders.push(p);map.set(p,h);await walk(h,p)}
+      if(h.kind==='directory'){if(n.startsWith('_')||IGNORED_DIRS.has(n.toLowerCase()))continue;const p=join(path,n);folders.push(p);map.set(p,h);await walk(h,p)}
       else{const k=KIND(n);if(!k)continue;const f=await h.getFile();items.push({dir:path,name:n,mtime:f.lastModified,size:f.size})}
     }
   }
